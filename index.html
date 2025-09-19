@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simontok</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background-color:#111; color:#fff; }
+    header { background:#000; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+    header h1 { color:#e50914; margin:0; font-size:24px; }
+    header input { padding:8px 12px; border-radius:5px; border:none; outline:none; width:250px; }
+    .container { padding:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:15px; }
+    .card { background:#222; border-radius:10px; overflow:hidden; transition:transform 0.2s; cursor:pointer; position:relative; height:140px; display:flex; align-items:center; justify-content:center; }
+    .card:hover { transform:scale(1.05); }
+    .card .info { text-align:center; }
+    .card .info h3 { margin:0; font-size:16px; color:#fff; }
+    .buttons { text-align:center; margin:20px; }
+    .buttons a { padding:10px 20px; border-radius:5px; text-decoration:none; color:#fff; margin:5px; display:inline-block; }
+    .whatsapp { background:#25D366; }
+    .telegram { background:#0088cc; }
+    .bonus { background:#e50914; }
+    .ad-banner { text-align:center; margin:20px 0; }
+    footer { text-align:center; padding:15px; background:#000; margin-top:20px; font-size:14px; color:#777; }
+    .modal { display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; }
+    .modal-content { position:relative; width:90%; max-width:800px; background:#000; border-radius:10px; overflow:hidden; }
+    .modal video { width:100%; display:block; }
+    .close { position:absolute; top:10px; right:15px; font-size:28px; color:#fff; cursor:pointer; z-index:3000; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SIMONTOK</h1>
+  </header>
+
+  <div class="container">
+    <div class="grid" id="videoGrid"></div>
+
+    <!-- Tombol komunitas & dukungan -->
+    <div class="buttons">
+      <a href="https://whatsapp.com/channel/0029VbBFlHi3mFYECf8Ncw39" target="_blank" class="whatsapp">Join WhatsApp</a>
+      <a href="https://t.me/vidiovirallllllll" target="_blank" class="telegram">Join Telegram</a>
+      <a href="https://domicilesweetheart.com/tze6fpzg8?key=240aa2c9821f3de8a37977ad89762db6" target="_blank" class="bonus">Dapatkan Bonus</a>
+    </div>
+
+    <!-- Slot iklan banner -->
+    <div class="ad-banner">
+      <iframe src="https://domicilesweetheart.com/p2j908y2?key=fc55696c551622537a6e1b7bd8e49fdd" width="300" height="250" style="border:none;"></iframe>
+    </div>
+  </div>
+
+  <footer>© 2002 VideoSimontok. Semua Hak Dilindungi.</footer>
+
+  <div class="modal" id="videoModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeVideo()">&times;</span>
+      <video id="videoPlayer" controls>
+        <source src="" type="video/mp4">
+        Browser Anda tidak mendukung video.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    // Daftar 10 video
+    const videoList = [
+      {title:"📁 Step Sister", videoLink:"https://cdn.videy.co/TMNGUtjF1.mp4", directLink:"https://domicilesweetheart.com/tc4q8ra9?key=ec5d6b21115d662b415daa7a7ef8eed6"},
+      {title:"📁 Step Brother", videoLink:"https://cdn.videy.co/GlNTja7s1.mp4", directLink:"https://domicilesweetheart.com/bvnh5bw5m?key=10e7279eb424ffb920994f38d270eb14"},
+      {title:"📁 Step Mom", videoLink:"https://cdn.videy.co/Pg70qHzq1.mp4", directLink:"https://domicilesweetheart.com/tc4q8ra9?key=ec5d6b21115d662b415daa7a7ef8eed6"},
+      {title:"📁 Step Father", videoLink:"https://cdn.videy.co/n3gFn2FH1.mp4", directLink:"https://domicilesweetheart.com/bvnh5bw5m?key=10e7279eb424ffb920994f38d270eb14"},
+      {title:"📁 Step Son", videoLink:"https://cdn.videy.co/lxfP7PWY1.mp4", directLink:"https://domicilesweetheart.com/tc4q8ra9?key=ec5d6b21115d662b415daa7a7ef8eed6"},
+      {title:"📁 Japanese", videoLink:"https://cdn.videy.co/E3MQ0cBH1.mp4", directLink:"https://domicilesweetheart.com/bvnh5bw5m?key=10e7279eb424ffb920994f38d270eb14"},
+      {title:"📁 Teen", videoLink:"https://cdn.videy.co/WaYIfqZA1.mp4", directLink:"https://domicilesweetheart.com/tc4q8ra9?key=ec5d6b21115d662b415daa7a7ef8eed6"},
+      {title:"📁 Big Boobs", videoLink:"https://cdn.videy.co/agBhQlk61.mp4", directLink:"https://domicilesweetheart.com/bvnh5bw5m?key=10e7279eb424ffb920994f38d270eb14"},
+      {title:"📁 Hijab", videoLink:"https://cdn.videy.co/FdIZl1sl1.mp4", directLink:"https://domicilesweetheart.com/tc4q8ra9?key=ec5d6b21115d662b415daa7a7ef8eed6"},
+      {title:"📁 Viral Indo", videoLink:"https://cdn.videy.co/fDwETqFQ1.mp4", directLink:"https://domicilesweetheart.com/bvnh5bw5m?key=10e7279eb424ffb920994f38d270eb14"}
+    ];
+
+    const grid = document.getElementById("videoGrid");
+    const clickCounters = Array(videoList.length).fill(0);
+
+    videoList.forEach((v, index) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="info"><h3>${v.title}</h3></div>`;
+      card.onclick = () => {
+        clickCounters[index]++;
+        if(clickCounters[index] === 1){
+          // Klik pertama → buka direct link
+          window.open(v.directLink, "_blank");
+        } else {
+          // Klik kedua → putar video
+          openVideo(v.videoLink);
+          clickCounters[index] = 0; // reset counter
+        }
+      };
+      grid.appendChild(card);
+    });
+
+    function openVideo(src){
+      const modal = document.getElementById("videoModal");
+      const player = document.getElementById("videoPlayer");
+      modal.style.display="flex";
+      player.src = src;
+      player.play();
+    }
+
+    function closeVideo(){
+      const modal = document.getElementById("videoModal");
+      const player = document.getElementById("videoPlayer");
+      modal.style.display="none";
+      player.pause();
+      player.src="";
+    }
+  </script>
+</body>
+</html>
